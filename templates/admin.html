@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}CampusAct – Admin / PA Dashboard{% endblock %}
+
+{% block content %}
+<div class="min-h-screen grid md:grid-cols-[220px_1fr]">
+  <aside class="bg-[#0b2239] text-white p-5 flex flex-col justify-between">
+    <div class="space-y-6">
+      <div>
+        <h2 class="font-bold text-lg">CampusAct</h2>
+        <p class="text-xs text-slate-400">Admin / Academic Advisor</p>
+      </div>
+      <nav class="space-y-2 text-sm">
+        <a href="{% url 'admin_dashboard' %}" class="block px-3 py-2 rounded bg-[#0f6e74] font-medium">Dashboard</a>
+        <a href="{% url 'student' %}" class="block px-3 py-2 rounded hover:bg-slate-800">Student View</a>
+        <a href="{% url 'organizer' %}" class="block px-3 py-2 rounded hover:bg-slate-800">Organizer</a>
+        <a href="{% url 'programme' %}" class="block px-3 py-2 rounded hover:bg-slate-800">Programmes</a>
+      </nav>
+    </div>
+    <a href="{% url 'login' %}" class="text-xs text-slate-300 hover:text-white">← Back to Log In</a>
+  </aside>
+
+  <main class="p-6 space-y-6">
+    <h1 class="text-2xl font-bold">Analytics Dashboard</h1>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-4 rounded-xl border text-sm">
+      <div><label class="text-xs text-slate-500">Session</label><select class="mt-1 w-full border rounded-lg px-2 py-1.5"><option>2026/2027</option></select></div>
+      <div><label class="text-xs text-slate-500">Semester</label><select class="mt-1 w-full border rounded-lg px-2 py-1.5"><option>All</option></select></div>
+      <div><label class="text-xs text-slate-500">Study Programme</label><select class="mt-1 w-full border rounded-lg px-2 py-1.5"><option>DIT</option></select></div>
+      <div><label class="text-xs text-slate-500">Category</label><select class="mt-1 w-full border rounded-lg px-2 py-1.5"><option>Sports / Academic / Cultural</option></select></div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border-t-4 border-[#0f6e74] rounded-xl p-4"><p class="text-2xl font-bold">142</p><p class="text-xs text-slate-500">Active students</p></div>
+      <div class="bg-white border-t-4 border-[#0f6e74] rounded-xl p-4"><p class="text-2xl font-bold">36</p><p class="text-xs text-slate-500">Verified programmes</p></div>
+      <div class="bg-white border-t-4 border-[#0f6e74] rounded-xl p-4"><p class="text-2xl font-bold">1,208</p><p class="text-xs text-slate-500">Attendance records</p></div>
+      <div class="bg-white border-t-4 border-[#0f6e74] rounded-xl p-4"><p class="text-2xl font-bold">12</p><p class="text-xs text-slate-500">Award candidates</p></div>
+    </div>
+
+    <div class="bg-white rounded-xl border p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold">Student Performance & Award Nominations</h3>
+        <button onclick="shortlistCandidates()" class="bg-[#0b2239] text-white px-4 py-2 rounded-lg text-xs font-semibold">Shortlist Candidates</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="border-b text-slate-500 text-xs"><tr><th class="py-2">Name</th><th class="py-2">Programmes</th><th class="py-2">Committee roles</th><th class="py-2">Status</th><th class="py-2">Action</th></tr></thead>
+          <tbody id="nominationBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const nominations = [
+    { name: 'Nur Aisyah Binti Ali', prog: 12, roles: 3, status: 'Candidate' },
+    { name: 'Ahmad Danial Bin Salleh', prog: 9, roles: 2, status: 'Verified' },
+    { name: 'Brenda Anak Jimbun', prog: 7, roles: 1, status: 'Verified' },
+    { name: 'Ivan Anak Kuek', prog: 5, roles: 0, status: 'Draft' }
+  ];
+  function renderNominations() {
+    nominationBody.innerHTML = nominations.map((n, idx) => {
+      const badge = n.status === 'Candidate' ? 'bg-blue-100 text-blue-800' : n.status === 'Verified' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+      const btn = n.status === 'Verified'
+        ? `<button onclick="reopenNomination(${idx})" class="border px-2.5 py-1 rounded text-xs">Reopen</button>`
+        : `<button onclick="verifyNomination(${idx})" class="bg-[#0f6e74] text-white px-2.5 py-1 rounded text-xs">Verify</button>`;
+      return `<tr><td class="py-2 font-medium">${n.name}</td><td class="py-2">${n.prog}</td><td class="py-2">${n.roles}</td><td class="py-2"><span class="px-2 py-0.5 rounded text-xs font-medium ${badge}">${n.status}</span></td><td class="py-2">${btn}</td></tr>`;
+    }).join('');
+  }
+  function verifyNomination(i) { nominations[i].status = 'Verified'; renderNominations(); }
+  function reopenNomination(i) { nominations[i].status = 'Draft'; renderNominations(); }
+  function shortlistCandidates() { nominations.forEach(n => { if (n.prog >= 8 && n.status !== 'Draft') n.status = 'Candidate'; }); renderNominations(); }
+  renderNominations();
+</script>
+{% endblock %}

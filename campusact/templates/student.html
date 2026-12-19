@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h3>Scan Attendance QR Code</h3>
+<p>Open your phone camera, scan the programme QR code, then log in to confirm. Your attendance is saved as Draft until the organiser locks it.</p></div>
+<div class="grid"><div class="card stat"><b>{{ rows|length }}</b>Programmes joined</div>
+<div class="card stat"><b>{{ roles }}</b>Committee roles</div></div>
+<div class="card"><h3>Involvement History</h3><table><tr><th>Programme</th><th>Category</th><th>Date</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.category }}</td><td>{{ r.event_date }}</td>
+<td><span class="pill {{ r.status }}">{{ r.status|capitalize }}</span></td></tr>
+{% else %}<tr><td colspan="4">No records yet.</td></tr>{% endfor %}</table></div>{% endblock %}

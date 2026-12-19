@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ p.name }} <span class="pill {{ p.status }}">{{ p.status|capitalize }}</span></h2>
+<div class="grid"><div class="card" style="text-align:center"><h3>Activity QR Code</h3>
+<img src="{{ url_for('qr_image', pid=p.id) }}" width="200" alt="Activity QR code"></div>
+<div class="card"><h3>Committee &amp; Units</h3>
+{% for t in team %}<p>{{ t.role_name }} · {{ t.unit }} — {{ t.full_name }}</p>{% else %}<p>No committee yet.</p>{% endfor %}
+{% if p.status == 'draft' %}<form method="post" action="{{ url_for('add_committee', pid=p.id) }}">
+<label>Student Matric No.</label><input name="login_id" required><label>Role</label><input name="role_name" required>
+<label>Unit</label><input name="unit"><br><br><button>Appoint</button></form>{% endif %}</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center">
+<h3>Attendance List</h3>
+{% if p.status == 'draft' %}<form method="post" action="{{ url_for('lock', pid=p.id) }}"><button>Confirm &amp; Lock Record</button></form>{% endif %}</div>
+<table><tr><th>Name</th><th>Matric No.</th><th>Scanned</th><th>Status</th><th></th></tr>
+{% for a in att %}<tr><td>{{ a.full_name }}</td><td>{{ a.login_id }}</td><td>{{ a.scanned_at }}</td>
+<td><span class="pill {{ a.status }}">{{ a.status|capitalize }}</span></td>
+<td>{% if p.status == 'draft' %}<form method="post" action="{{ url_for('remove_attendance', aid=a.id) }}"><button class="alt">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No scans yet.</td></tr>{% endfor %}</table></div>{% endblock %}

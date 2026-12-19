@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Programmes</h2>
+<a class="btn" href="{{ url_for('new_programme') }}">+ Create New Programme</a></div>
+<div class="card"><table><tr><th>Name</th><th>Category</th><th>Date</th><th>Attendees</th><th>Status</th><th></th></tr>
+{% for p in progs %}<tr><td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.event_date }}</td><td>{{ p.total }}</td>
+<td><span class="pill {{ p.status }}">{{ p.status|capitalize }}</span></td>
+<td><a href="{{ url_for('programme', pid=p.id) }}">Open</a></td></tr>
+{% else %}<tr><td colspan="6">No programmes yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>Create New Programme <span class="pill draft">Draft</span></h2>
+<form method="post" class="card"><label>Programme Name</label><input name="name" required>
+<label>Category</label><select name="category"><option>Academic</option><option>Sports</option><option>Cultural</option></select>
+<label>Session</label><input name="session_year" value="2026/2027" required>
+<label>Semester</label><select name="semester"><option>1</option><option>2</option></select>
+<label>Date</label><input name="event_date" type="date" required>
+<label>Venue</label><input name="venue"><br><br><button>Save Draft</button></form>{% endblock %}

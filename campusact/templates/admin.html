@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<h2>Analytics Dashboard</h2>
+<form class="card grid" method="get"><div><label>Session</label><input name="year" value="{{ year }}" placeholder="2026/2027"></div>
+<div><label>Semester</label><select name="semester"><option value="">All</option><option {{ 'selected' if sem=='1' }}>1</option><option {{ 'selected' if sem=='2' }}>2</option></select></div>
+<div><label>Category</label><select name="category"><option value="">All</option>{% for c in ['Academic','Sports','Cultural'] %}<option {{ 'selected' if cat==c }}>{{ c }}</option>{% endfor %}</select></div>
+<div style="align-self:end"><button>Filter</button></div></form>
+<div class="grid"><div class="card stat"><b>{{ stats.students }}</b>Active students</div>
+<div class="card stat"><b>{{ stats.programmes }}</b>Verified programmes</div>
+<div class="card stat"><b>{{ stats.attendance }}</b>Attendance records</div>
+<div class="card stat"><b>{{ stats.nominees }}</b>Award candidates</div></div>
+<div class="card"><h3>Student Performance &amp; Award Nominations</h3>
+<table><tr><th>Name</th><th>Programme</th><th>Joined</th><th>Committee roles</th><th>Action</th></tr>
+{% for r in rows %}<tr><td>{{ r.full_name }}</td><td>{{ r.programme_name }}</td><td>{{ r.joined }}</td><td>{{ r.roles }}</td>
+<td>{% if r.nominated %}<span class="pill verified">Candidate</span>
+{% elif session.role == 'admin' %}<form method="post" action="{{ url_for('nominate', sid=r.id) }}"><button class="alt">Shortlist</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No students.</td></tr>{% endfor %}</table></div>
+{% if session.role == 'admin' %}<div class="card"><h3>Correct a Verified Record</h3>
+{% for v in verified %}<form method="post" action="{{ url_for('reopen', pid=v.id) }}" style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+<span style="flex:1">{{ v.name }} ({{ v.session_year }})</span><button class="alt">Reopen</button></form>{% else %}<p>No verified programmes.</p>{% endfor %}</div>{% endif %}
+{% endblock %}

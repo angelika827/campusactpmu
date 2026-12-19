@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="top"><div><h1>Create New Programme</h1><div class="sub">Status: <span class="pill draft">Draft</span></div></div>
+<button class="alt" form="pf">Save Draft</button></div>
+<div class="row"><div class="card f3"><form id="pf" method="post" class="stack">
+<div class="fld"><label>Programme Name</label><input name="name" required></div>
+<div class="two"><div class="fld"><label>Category</label><select name="category"><option>Academic</option><option>Sports</option><option>Cultural</option></select></div>
+<div class="fld"><label>Session</label><input name="session_year" value="2026/2027" required></div></div>
+<div class="two"><div class="fld"><label>Semester</label><select name="semester"><option>1</option><option>2</option></select></div>
+<div class="fld"><label>Date</label><input name="event_date" type="date" required></div></div>
+<div class="fld"><label>Venue</label><input name="venue"></div></form></div>
+<div class="card f2 center"><h3 style="font-size:14px">Activity QR Code</h3><div class="qrph">Save the draft to generate the QR code</div></div></div>
+{% endblock %}

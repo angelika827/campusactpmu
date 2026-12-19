@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CampusAct – Politeknik Mukah{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .galaxy-bg {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(124, 92, 255, 0.42), transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(56, 189, 248, 0.25), transparent 48%),
+        radial-gradient(circle at 55% 15%, rgba(192, 132, 252, 0.22), transparent 40%),
+        linear-gradient(135deg, #090b1e 0%, #191547 52%, #3b1d7a 100%);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}bg-slate-100 text-slate-800 min-h-screen{% endblock %}">
+  {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<div class="top"><div><h1>{{ p.name }}</h1><div class="sub">Status: <span class="pill {{ p.status }}">{{ p.status|capitalize }}</span></div></div>
+<a class="btn alt" href="{{ url_for('organizer') }}">Back to Programmes</a></div>
+<div class="row"><div class="card f3 stack">
+<div class="kv"><div><b>Category</b>{{ p.category }}</div><div><b>Session / Semester</b>{{ p.session_year }} · Sem {{ p.semester }}</div>
+<div><b>Date</b>{{ p.event_date.strftime('%d %b %Y') }}</div><div><b>Venue</b>{{ p.venue or '-' }}</div></div>
+<h3 style="font-size:15px">Committee &amp; Units</h3>
+{% for t in team %}<div class="hist" style="padding:6px 0"><div><b>{{ t.full_name }}</b><small>{{ t.role_name }}{% if t.unit %} · {{ t.unit }}{% endif %}</small></div></div>
+{% else %}<p class="hint" style="font-size:13px;color:var(--mu)">No committee appointed yet.</p>{% endfor %}
+{% if p.status == 'draft' %}<form method="post" action="{{ url_for('add_committee', pid=p.id) }}" class="stack">
+<div class="two"><div class="fld"><label>Student Matric No.</label><input name="login_id" required></div>
+<div class="fld"><label>Role</label><input name="role_name" required></div>
+<div class="fld"><label>Unit</label><input name="unit"></div></div><div><button>Appoint</button></div></form>{% endif %}</div>
+<div class="card f2 center"><h3 style="font-size:14px">Activity QR Code</h3>
+<img src="{{ url_for('qr_image', pid=p.id) }}" width="190" alt="Activity QR code">
+<a class="btn wide" href="{{ url_for('qr_image', pid=p.id) }}" download="{{ p.name }}-QR.png">Download QR Code</a></div></div>
+<div class="card"><div class="head"><h3>Attendance List ({{ 'Draft' if p.status == 'draft' else 'Verified' }})</h3>
+{% if p.status == 'draft' %}<form method="post" action="{{ url_for('lock', pid=p.id) }}"><button>Confirm &amp; Lock Record</button></form>{% endif %}</div>
+<div class="tbl"><table><tr><th>Name</th><th>Matric No.</th><th>Scanned</th><th>Status</th><th></th></tr>
+{% for a in att %}<tr><td>{{ a.full_name }}</td><td>{{ a.login_id }}</td><td>{{ a.scanned_at.strftime('%d %b %Y %H:%M') }}</td>
+<td><span class="pill {{ a.status }}">{{ a.status|capitalize }}</span></td>
+<td>{% if p.status == 'draft' %}<form method="post" action="{{ url_for('remove_attendance', aid=a.id) }}"><button class="alt sm">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No scans yet.</td></tr>{% endfor %}</table></div></div>{% endblock %}

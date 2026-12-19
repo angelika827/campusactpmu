@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}CampusAct – Log In{% endblock %}
+{% block body_class %}galaxy-bg text-white min-h-screen{% endblock %}
+
+{% block content %}
+<section class="min-h-screen grid lg:grid-cols-2">
+  <!-- Panel Kiri: Identiti Galaksi -->
+  <div class="relative flex flex-col justify-center px-10 py-14 overflow-hidden">
+    <div class="relative z-10 max-w-lg space-y-5">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-violet-500/20 border border-violet-300/30 text-violet-200">
+        JTMK · Politeknik Mukah
+      </span>
+      <h1 class="text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-violet-200 to-sky-300 bg-clip-text text-transparent">
+        CampusAct
+      </h1>
+      <p class="text-slate-200/90 text-base leading-relaxed">
+        Campus Activity Management System: programmes, committees and QR attendance in one platform.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2 text-xs text-violet-200/80">
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">✦ Multi-Role Access</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">✦ Instant QR Check-In</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">✦ Verified Records</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Kanan: Kad Log Masuk Glassmorphism -->
+  <div class="flex items-center justify-center p-6 sm:p-10">
+    <form id="loginForm" method="POST" action="{{ url_for('login') if false else '#' }}"
+      class="glass-card w-full max-w-md rounded-2xl p-8 shadow-2xl space-y-5">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Log in</h2>
+        <p class="text-xs text-slate-300 mt-1">Pilih peranan anda untuk meneruskan ke portal.</p>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-violet-200 mb-2">Role</label>
+        <div id="roleButtons" class="grid grid-cols-2 gap-2">
+          <button type="button" data-role="student" data-href="/student"
+            class="role-btn py-2 px-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-500 via-violet-600 to-fuchsia-500 text-white shadow-lg shadow-violet-900/50">
+            Student
+          </button>
+          <button type="button" data-role="committee" data-href="/organizer"
+            class="role-btn py-2 px-3 rounded-xl text-sm font-medium bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10">
+            Committee
+          </button>
+          <button type="button" data-role="advisor" data-href="/admin"
+            class="role-btn py-2 px-3 rounded-xl text-sm font-medium bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10">
+            Academic Advisor
+          </button>
+          <button type="button" data-role="admin" data-href="/admin"
+            class="role-btn py-2 px-3 rounded-xl text-sm font-medium bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10">
+            Admin
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Matric No. / Staff ID</label>
+        <input id="matricInput" name="matric_no" type="text" value="20DIT24F2011" required
+          class="w-full rounded-xl bg-slate-950/70 border border-violet-300/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-400" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+        <input id="passwordInput" name="password" type="password" value="••••••••••" required
+          class="w-full rounded-xl bg-slate-950/70 border border-violet-300/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-400" />
+      </div>
+
+      <button type="submit"
+        class="w-full py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:brightness-110 transition shadow-lg shadow-indigo-950/60">
+        Log In
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let targetHref = '/student';
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn').forEach(b => {
+        b.className = 'role-btn py-2 px-3 rounded-xl text-sm font-medium bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10';
+      });
+      btn.className = 'role-btn py-2 px-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-500 via-violet-600 to-fuchsia-500 text-white shadow-lg shadow-violet-900/50';
+      targetHref = btn.dataset.href;
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    localStorage.setItem('campusact_user', document.getElementById('matricInput').value);
+    window.location.href = targetHref;
+  });
+</script>
+{% endblock %}

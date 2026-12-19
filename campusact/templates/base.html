@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusAct</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% if session.uid %}<nav><b>CampusAct</b><span>{{ session.name }} ({{ session.role }})</span>
+{% if session.role in ['committee','admin'] %}<a href="{{ url_for('organizer') }}">Programmes</a>{% endif %}
+{% if session.role in ['admin','advisor'] %}<a href="{{ url_for('admin') }}">Dashboard</a>{% endif %}
+<a href="{{ url_for('logout') }}">Log out</a></nav>{% endif %}
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>
